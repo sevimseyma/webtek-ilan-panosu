@@ -1,3 +1,5 @@
+import { ilanlariGetir } from "./veri.js";
+
 const ADRES = "ilanlar.json";
 const DEPO_ANAHTARI = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
@@ -86,9 +88,7 @@ async function baslat() {
   sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-    if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
-    ilanlar = await yanit.json();
+    ilanlar = await ilanlariGetir(ADRES);
     suz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
