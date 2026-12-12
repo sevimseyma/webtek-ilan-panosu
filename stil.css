@@ -170,4 +170,25 @@ footer {
   color: var(--metin-soluk);
   border-top: 1px solid var(--kenarlik);
   margin-top: 2rem;
+}
+.filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: flex-end;
+}
+
+.filtreler div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+input[type="search"] {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--kenarlik);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
 }            
