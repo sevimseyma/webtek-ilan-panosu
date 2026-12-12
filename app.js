@@ -1,20 +1,13 @@
-// app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
-// Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
-
 const ADRES = "ilanlar.json";
 const $ = (secici) => document.querySelector(secici);
-
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
-
 let ilanlar = [];
 
-// Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
   $("#durum").textContent = mesaj;
 }
 
-// Bir ilan nesnesinden bir kart (<li>) üretir.
 function kart(ilan) {
   const li = document.createElement("li");
   li.className = "kart";
@@ -27,8 +20,7 @@ function kart(ilan) {
   firma.textContent = `${ilan.firma} · ${ilan.sehir}`;
 
   const bilgi = document.createElement("p");
-  bilgi.textContent = `${ALAN_ADI[ilan.alan] ?? ilan.alan} · ` +
-    `${ilan.tur === "staj" ? "Staj" : "İş"} · son başvuru ${ilan.sonBasvuru}`;
+  bilgi.textContent = `${ALAN_ADI[ilan.alan] ?? ilan.alan} · ${ilan.tur === "staj" ? "Staj" : "İş"} · son başvuru ${ilan.sonBasvuru}`;
 
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
@@ -37,7 +29,6 @@ function kart(ilan) {
   return li;
 }
 
-// Verilen listeyi #ilanlar içine çizer ve durumu günceller.
 function ciz(liste) {
   $("#ilanlar").replaceChildren(...liste.map(kart));
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
@@ -49,10 +40,9 @@ async function baslat() {
   try {
     const yanit = await fetch(ADRES);
 
-    // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
-    // Hata mesajında yanıtın durum kodu yazsın.
+    if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
 
-    ilanlar = ; // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
+    ilanlar = await yanit.json();
 
     ciz(ilanlar);
   } catch (hata) {

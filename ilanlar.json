@@ -78,5 +78,25 @@
     "sehir": "Bursa",
     "sonBasvuru": "2027-01-25",
     "aciklama": "Kampüs ağının izlenmesi, cihaz envanteri ve kullanıcı desteği."
+  },
+  {
+    "id": 9,
+    "pozisyon": "Gömülü Sistem ve İHA Yazılım Stajyeri",
+    "firma": "Kuzey Savunma Teknolojileri",
+    "alan": "sistem",
+    "tur": "staj",
+    "sehir": "Sakarya",
+    "sonBasvuru": "2027-02-10",
+    "aciklama": "Otonom sistemler için telemetri ve sensör haberleşme modüllerini test edecek stajyer."
+  },
+  {
+    "id": 10,
+    "pozisyon": "Tam Yığın Web Geliştirici",
+    "firma": "Marmara Bilişim Çözümleri",
+    "alan": "on-yuz",
+    "tur": "is",
+    "sehir": "İstanbul",
+    "sonBasvuru": "2027-01-28",
+    "aciklama": "Modern arayüz bileşenleri ve REST API entegrasyonları geliştirecek yazılım mühendisi."
   }
 ]
